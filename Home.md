@@ -2,12 +2,13 @@
 ## Objetivo General
 ### Profundizar el conocimiento y funcionamiento de Stream Processing.
 ## Introducción
+
 ### Stream Processing es una tecnología de Big Data. Permite a los usuarios consultar el flujo continuo de datos y detectar condiciones rápidamente en un período de tiempo pequeño desde el momento en que se reciben los datos. El período de tiempo de detección puede variar desde unos pocos milisegundos hasta minutos. Por ejemplo, con el procesamiento de flujos, puede recibir una alerta consultando los flujos de datos provenientes de un sensor de temperatura y detectando cuándo la temperatura ha alcanzado el punto de congelación.
 Es popularizado por Apache Storm, como una "tecnología como Hadoop pero puede dar resultados más rápido", después de lo cual se adoptó como una tecnología de Big Data.
 ## Estado del Arte
 ### Big Data estableció que los conocimientos derivados de stream processing son valiosos. Tales ideas no son todas creadas iguales. Algunas ideas tienen valores mucho más altos poco después de que sucedió y ese valor disminuye muy rápidamente con el tiempo. Stream Processing apunta a tales escenarios. La fortaleza clave del procesamiento de flujo es que puede proporcionar información más rápida, a menudo dentro de milisegundos a segundos.
 ## ¿Por qué es necesario el procesamiento de flujo?
-### Razones 1: Algunos datos vienen naturalmente como un flujo interminable de eventos. Para realizar el procesamiento por lotes, debe almacenarlo, detener la recopilación de datos en algún momento y procesar los datos. Luego tiene que hacer el siguiente lote y luego preocuparse por la agregación a través de varios lotes. Por el contrario, la transmisión maneja los flujos de datos interminables de forma elegante y natural. Puede detectar patrones, inspeccionar resultados, observar múltiples niveles de enfoque y también mirar fácilmente datos de múltiples flujos simultáneamente.
+### Razón 1: Algunos datos vienen naturalmente como un flujo interminable de eventos. Para realizar el procesamiento por lotes, debe almacenarlo, detener la recopilación de datos en algún momento y procesar los datos. Luego tiene que hacer el siguiente lote y luego preocuparse por la agregación a través de varios lotes. Por el contrario, la transmisión maneja los flujos de datos interminables de forma elegante y natural. Puede detectar patrones, inspeccionar resultados, observar múltiples niveles de enfoque y también mirar fácilmente datos de múltiples flujos simultáneamente.
 
 El procesamiento de secuencias se ajusta naturalmente a los datos de series de tiempo y detecta patrones a lo largo del tiempo. Por ejemplo, si está intentando detectar la duración de una sesión web en una secuencia interminable (este es un ejemplo de intentar detectar una secuencia). Es muy difícil hacerlo con lotes, ya que algunas sesiones se dividirán en dos lotes. El procesamiento de secuencias puede manejar esto fácilmente.
 
