@@ -2,7 +2,7 @@
 # Stream Processing
 ## Objetivo General
 * Profundizar el conocimiento y funcionamiento de Stream Processing.
-##Objetivos Específicos
+## Objetivos Específicos
 * Evaluar ciertas tecnologías que se utilizan Stream Processing(Storm, Flink y Samza).
 * Familiarizarse con las tecnologías Storm, Flink y Samza.
 ## Introducción
