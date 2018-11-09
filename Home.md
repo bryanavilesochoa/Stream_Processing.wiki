@@ -6,6 +6,8 @@
 ## Introducción
 Stream Processing es una tecnología de Big Data. Permite a los usuarios consultar el flujo continuo de datos y detectar condiciones rápidamente en un período de tiempo pequeño desde el momento en que se reciben los datos. El período de tiempo de detección puede variar desde unos pocos milisegundos hasta minutos. Por ejemplo, con el procesamiento de flujos, puede recibir una alerta consultando los flujos de datos provenientes de un sensor de temperatura y detectando cuándo la temtura ha alcanzado el punto de congelación.
 Es popularizado por Apache Storm, como una "tecnología como Hadoop pero puede dar resultados más rápido", después de lo cual se adoptó como una tecnología de Big Data.
+
+![Stream Procesing](C:\Users\Public\Pictures\Sample Pictures)
 ## Estado del Arte
 Big Data estableció que los conocimientos derivados de stream processing son valiosos. Tales ideas no son todas creadas iguales. Algunas ideas tienen valores mucho más altos poco después de que sucedió y ese valor disminuye muy rápidamente con el tiempo. Stream Processing apunta a tales escenarios. La fortaleza clave del procesamiento de flujo es que puede proporcionar información más rápida, a menudo dentro de milisegundos a segundos.
 ## ¿Por qué es necesario Stream Processing?
