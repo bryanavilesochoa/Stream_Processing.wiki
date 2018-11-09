@@ -4,8 +4,9 @@
 * Profundizar el conocimiento y funcionamiento de Stream Processing.
 
 ## Introducción
-Stream Processing es una tecnología de Big Data. Permite a los usuarios consultar el flujo continuo de datos y detectar condiciones rápidamente en un período de tiempo pequeño desde el momento en que se reciben los datos. El período de tiempo de detección puede variar desde unos pocos milisegundos hasta minutos. Por ejemplo, con el procesamiento de flujos, puede recibir una alerta consultando los flujos de datos provenientes de un sensor de temperatura y detectando cuándo la temtura ha alcanzado el punto de congelación.
+Stream Processing es una tecnología de Big Data. Permite a los usuarios consultar el flujo continuo de datos y detectar condiciones rápidamente en un período de tiempo pequeño desde el momento en que se reciben los datos. El período de tiempo de detección puede variar desde unos pocos milisegundos hasta minutos. Por ejemplo, con el procesamiento de flujos, puede recibir una alerta consultando los flujos de datos provenientes de un sensor de temperatura y detectando cuándo la temperatura ha alcanzado el punto de congelación.
 Es popularizado por Apache Storm, como una "tecnología como Hadoop pero puede dar resultados más rápido", después de lo cual se adoptó como una tecnología de Big Data.
+
 
 ![Stream Procesing](C:\Users\Public\Pictures\Sample Pictures)
 ## Estado del Arte
@@ -31,7 +32,7 @@ Si desea crear la aplicación usted mismo, coloque los eventos en un tema de int
 
 Sin embargo, en lugar de codificar el escenario anterior desde cero, puede usar un marco de procesamiento de flujo para ahorrar tiempo. Un procesador de flujo de eventos le permite escribir la lógica para cada actor, conectar los actores y conectar los bordes a la (s) fuente (s) de datos. Puede enviar eventos directamente al procesador de transmisión o enviarlos a través de un intermediario.
 
-Un procesador de flujo de eventos hará el trabajo duro recolectando datos, entregándolos a cada actor, asegurándose de que se ejecuten en el orden correcto, recolectando resultados, escalando si la carga es alta y manejando las fallas. Entre los ejemplos se encuentran Storm, Flink y Samza. Si desea crear la aplicación de esta manera, consulte las guías de usuario respectivas.
+Un procesador de flujo de eventos hará el trabajo duro recolectando datos, entregándolos a cada actor, asegurándose de que se ejecuten en el orden correcto, recolectando resultados, escalando si la carga es alta y manejando las fallas. Entre los ejemplos se encuentran Storm, Flink y Samza.
 
 Desde 2016, ha surgido una nueva idea llamada Streaming SQL. Llamamos a un lenguaje que permite a los usuarios escribir consultas tipo SQL para consultar datos de transmisión como un lenguaje "Streaming SQL". Hay muchos lenguajes de transmisión de SQL en aumento.
 
