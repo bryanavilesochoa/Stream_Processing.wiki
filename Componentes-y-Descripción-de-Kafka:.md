@@ -1,4 +1,4 @@
-**1.Corredor
+**1.Corredor**
 El clúster Kafka generalmente consiste en múltiples corredores para mantener el equilibrio de carga. Los corredores Kafka son apátridas, por lo que utilizan ZooKeeper para mantener su estado de agrupación. Una instancia de Kafka broker puede manejar cientos de miles de lecturas y escrituras por segundo y cada broker puede manejar TB de mensajes sin impacto en el rendimiento. La elección del líder del corredor Kafka puede ser realizada por ZooKeeper.
 
 ** 2. ZooKeeper
