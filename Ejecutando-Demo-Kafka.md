@@ -101,10 +101,14 @@ El siguiente comando inicia la aplicación de demostración de WordCount:
 La aplicación de demostración leerá las entradas del tema de entrada -texto llano-entrada , realizará los cálculos del algoritmo de WordCount en cada uno de los mensajes de lectura y escribirá continuamente sus resultados actuales en la salida de los temas de salida -wordcount-output . Por lo tanto, no habrá ninguna salida STDOUT excepto las entradas de registro, ya que los resultados se escriben de nuevo en Kafka.
 
 Ahora podemos iniciar el productor de la consola en un terminal separado para escribir algunos datos de entrada a este tema:
-1
+***
+```
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
+```
+***
 e inspeccione la salida de la aplicación de demostración de WordCount leyendo su tema de salida con el consumidor de la consola en un terminal separado:
-
+***
+```
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
     --topic streams-wordcount-output \
     --from-beginning \
@@ -113,28 +117,19 @@ e inspeccione la salida de la aplicación de demostración de WordCount leyendo 
     --property print.value=true \
     --property key.deserializer=org.apache.kafka.common.serialization.StringDeserializer \
     --property value.deserializer=org.apache.kafka.common.serialization.LongDeserializer
-Paso 5: Procesar algunos datos
-Ahora escribamos un mensaje con el productor de la consola en el tema de entrada streams-plaintext-input ingresando una sola línea de texto y luego presionando <RETURN>. Esto enviará un nuevo mensaje al tema de entrada, donde la clave del mensaje es nula y el valor del mensaje es la línea de texto codificado por la cadena que acaba de ingresar (en la práctica, los datos de entrada para las aplicaciones generalmente se transmitirán de forma continua a Kafka, en lugar de ingresado manualmente como lo hacemos en este inicio rápido):
-1
-2
+```
+***
+### Paso 5: Procesar algunos datos
+Ahora escribamos un mensaje con el productor de la consola en el tema de entrada streams-plaintext-input ingresando una sola línea de texto y luego presionando <ENTER>. Esto enviará un nuevo mensaje al tema de entrada, donde la clave del mensaje es nula y el valor del mensaje es la línea de texto codificado por la cadena que acaba de ingresar (en la práctica, los datos de entrada para las aplicaciones generalmente se transmitirán de forma continua a Kafka, en lugar de ingresado manualmente como lo hacemos en este inicio rápido):
+***
+```
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
 all streams lead to kafka
+```
+***
 Este mensaje será procesado por la aplicación Wordcount y los siguientes datos de salida se escribirán en el tema streams-wordcount-output y serán impresos por el consumidor de la consola:
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
+***
+```
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
     --topic streams-wordcount-output \
     --from-beginning \
@@ -149,33 +144,21 @@ streams 1
 lead    1
 to      1
 kafka   1
+```
+***
 Aquí, la primera columna es la clave del mensaje Kafka en java.lang.Stringformato y representa una palabra que se está contando, y la segunda columna es el valor del mensaje en java.lang.Longformato, que representa el último recuento de la palabra.
 
-Ahora continuemos escribiendo un mensaje más con el productor de la consola en el tema de entrada streams-plaintext-input . Ingrese la línea de texto "hello kafka streams" y presione <RETURN>. Su terminal debe verse como sigue:
-1
-2
-3
+Ahora continuemos escribiendo un mensaje más con el productor de la consola en el tema de entrada streams-plaintext-input . Ingrese la línea de texto "hello kafka streams" y presione <ENTER>. Su terminal debe verse así:
+***
+```
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
 all streams lead to kafka
 hello kafka streams
+```
+***
 En su otra terminal en la que se está ejecutando el consumidor de la consola, observará que la aplicación WordCount escribió nuevos datos de salida:
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-dieciséis
-17
+***
+```
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
     --topic streams-wordcount-output \
     --from-beginning \
@@ -193,53 +176,6 @@ kafka   1
 hello   1
 kafka   2
 streams 2
-Aquí, las últimas líneas impresas kafka 2 y streams 2 indican actualizaciones de las claves kafka y streams cuyos conteos se han incrementado de 1 a 2 . Cada vez que escriba más mensajes de entrada en el tema de entrada, observará cómo se agregan nuevos mensajes al tema streams-wordcount-output , que representan los recuentos de palabras más recientes calculados por la aplicación WordCount. Ingresemos una línea de texto de entrada final "unirse a kafka summit" y pulsamos <RETURN> en el productor de la consola con el tema de entrada streams-wordcount-input antes de finalizar este inicio rápido:
-1
-2
-3
-4
-> bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-wordcount-input
-all streams lead to kafka
-hello kafka streams
-join kafka summit
-El tema streams-wordcount-output mostrará posteriormente los recuentos de palabras actualizados correspondientes (vea las tres últimas líneas):
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-dieciséis
-17
-18
-19
-20
-> bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
-    --topic streams-wordcount-output \
-    --from-beginning \
-    --formatter kafka.tools.DefaultMessageFormatter \
-    --property print.key=true \
-    --property print.value=true \
-    --property key.deserializer=org.apache.kafka.common.serialization.StringDeserializer \
-    --property value.deserializer=org.apache.kafka.common.serialization.LongDeserializer
- 
-all     1
-streams 1
-lead    1
-to      1
-kafka   1
-hello   1
-kafka   2
-streams 2
-join    1
-kafka   3
-summit  1
+```
+***
+Aquí, las últimas líneas impresas kafka 2 y streams 2 indican actualizaciones de las claves kafka y streams cuyos conteos se han incrementado de 1 a 2 . Cada vez que escriba más mensajes de entrada en el tema de entrada, observará cómo se agregan nuevos mensajes al tema streams-wordcount-output , que representan los recuentos de palabras más recientes calculados por la aplicación WordCount. 
