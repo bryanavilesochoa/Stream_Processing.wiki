@@ -2,7 +2,7 @@ Estos osn algunos de los lenguajes que podemos encontrar para stream processing:
 
 * Apache Storm agregó soporte para Streaming SQL en 2016
 * Apache Flink agregó soporte para Streaming SQL desde 2016
-* Apache Kafka agregó soporte para SQL (que llamaron KSQL) en 2017 ,
+* Apache Kafka agregó soporte para SQL (que llamaron KSQL) en 2017 
 *Apache Samza agregó soporte para SQL en 2017
 
 Con los lenguajes Streaming SQL, los desarrolladores pueden incorporar rápidamente consultas de transmisión en sus aplicaciones. Para 2018, la mayoría de los procesadores Stream admiten el procesamiento de datos a través de un lenguaje Streaming SQL.
